@@ -1,0 +1,656 @@
+{
+ "repo": "self-improvement-gate",
+ "game": "self-improvement-gate",
+ "title": "self-improvement-gate",
+ "eyebrow": "Polish dossier",
+ "round": 1,
+ "bars": {
+  "overall": 85,
+  "floor": 7,
+  "w5": 8
+ },
+ "themes": [
+  {
+   "id": "gate",
+   "name": "Gate correctness and safety",
+   "why": "The gate is the product. If it can be talked into a wrong verdict, nothing else matters.",
+   "categories": [
+    {
+     "id": "purity",
+     "name": "Purity: no I/O",
+     "craft": 9.0,
+     "fit": 9.5,
+     "weight": 5,
+     "weight_why": "A gate that never writes is the core promise of the README and CLAUDE.md.",
+     "craft_note": "Unchanged at this head: imports are standard library only (protocol_gate.py:15-23), no open, write, subprocess or environment read in 257 lines, mypy --strict clean. The README now says so (README.md:44). Nothing pins this in a test.",
+     "fit_note": "Serves the stated objective directly (README.md:8-10, CLAUDE.md:32).",
+     "evidence": [
+      "protocol_gate.py:15",
+      "CLAUDE.md:33",
+      "README.md:44"
+     ],
+     "planned": "The gate does no I/O and a test fails if it ever imports something that can.",
+     "v1": [
+      {
+       "id": "no-io",
+       "text": "The gate module does no I/O",
+       "met": true
+      },
+      {
+       "id": "purity-test",
+       "text": "A test pins the no-I/O rule",
+       "met": false
+      }
+     ],
+     "next": "Add a test that bans I/O imports in the gate (purity-test). It changes the published test count, so it waits for the owner.",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "stage-order",
+     "name": "Stage order and verdicts",
+     "craft": 8.5,
+     "fit": 9.0,
+     "weight": 5,
+     "weight_why": "Invariant 1 (un-collapsible) and invariant 5 (proposal-only) live here.",
+     "craft_note": "Code unchanged: evaluate() runs the six checks in order with distinct verdicts (protocol_gate.py:225-257). The README now lists every verdict in run order (README.md:115-124). Lines 254-255 and 257 still never run in the suite.",
+     "fit_note": "Matches invariants 1, 2 and 5 as written in README.md:20-35.",
+     "evidence": [
+      "protocol_gate.py:225",
+      "README.md:115"
+     ],
+     "planned": "Every verdict and reason pair is pinned by a test.",
+     "v1": [
+      {
+       "id": "ordered",
+       "text": "Stages run in the documented order",
+       "met": true
+      },
+      {
+       "id": "all-verdicts-tested",
+       "text": "Every verdict and reason pair has a test",
+       "met": false
+      }
+     ],
+     "next": "Pin the human_required and loop verdicts with tests (all-verdicts-tested), with the owner's consent.",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "fail-closed",
+     "name": "Fail-closed input handling",
+     "craft": 7.5,
+     "fit": 8.0,
+     "weight": 4,
+     "weight_why": "Invariant 3 promises that unknown or malformed input never helps a proposal.",
+     "craft_note": "Code unchanged: junk input fails closed (protocol_gate.py:76-209); the ledger is still read twice (lines 232 and 235) and min_weeks=0, min_n=0 are accepted (line 188). The README now tells callers to pass a list (README.md:103), which documents the limit but does not remove it.",
+     "fit_note": "Fail-closed behavior is invariant 3 (README.md:27-29) and is mostly delivered.",
+     "evidence": [
+      "protocol_gate.py:232",
+      "README.md:103"
+     ],
+     "planned": "Every input is read once, validated, and junk always lands on reject or hold.",
+     "v1": [
+      {
+       "id": "junk-closed",
+       "text": "Malformed input never yields promote_eligible",
+       "met": true
+      },
+      {
+       "id": "ledger-once",
+       "text": "The ledger is read once, so entry order cannot change the result",
+       "met": false
+      }
+     ],
+     "next": "Owner decision: read the ledger into a list once in evaluate (ledger-once). The gate file is itself gate-listed, so this is not a cleanup change.",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "path-match",
+     "name": "Gate-file path matching",
+     "craft": 7.0,
+     "fit": 7.0,
+     "weight": 5,
+     "weight_why": "Self-protection (invariant 2) is the headline of the repo and the write-up.",
+     "craft_note": "Code unchanged: normalization and traversal refusal (protocol_gate.py:87-98), matching at line 128. The security item held for the owner is still open.",
+     "fit_note": "The self-protecting claim (README.md:22-26) holds for clean input; the held item limits how far it holds.",
+     "evidence": [
+      "protocol_gate.py:87",
+      "protocol_gate.py:128",
+      "README.md:22"
+     ],
+     "planned": "Matching is total: no spelling of a gate path or glob slips past.",
+     "v1": [
+      {
+       "id": "traversal",
+       "text": "Traversal and junk paths fail closed",
+       "met": true
+      },
+      {
+       "id": "held-item",
+       "text": "The held security item is fixed or stated as the caller's job",
+       "met": false
+      }
+     ],
+     "next": "Owner decision on the held security item (held-item).",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "medium"
+    },
+    {
+     "id": "limits",
+     "name": "Limits module",
+     "craft": 6.0,
+     "fit": 7.0,
+     "weight": 2,
+     "weight_why": "Small file, but a reader uses it to see what the gate enforces.",
+     "craft_note": "Module unchanged: eight constants, two read by the gate (protocol_limits.py:10-19, protocol_gate.py:23); the 9.5 Tier-3 floor is still unenforced. The README now says which constants the gate reads (README.md:129-131).",
+     "fit_note": "A reader no longer has to guess what is enforced; the unused constants remain.",
+     "evidence": [
+      "protocol_limits.py:10",
+      "protocol_gate.py:23",
+      "README.md:129"
+     ],
+     "planned": "Every constant is read by the gate or documented as the caller's.",
+     "v1": [
+      {
+       "id": "documented",
+       "text": "The README says which constants the gate reads",
+       "met": true
+      },
+      {
+       "id": "tier3-floor",
+       "text": "The 9.5 Tier-3 floor is enforced or stated as the human's job",
+       "met": false
+      }
+     ],
+     "next": "Owner decides whether the 9.5 floor is the gate's job (tier3-floor); then enforce it or remove it from the limits.",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "tests",
+   "name": "Test oracle",
+   "why": "The tests are the specification; the gate exists to satisfy them.",
+   "categories": [
+    {
+     "id": "invariant-map",
+     "name": "Oracle covers the five invariants",
+     "craft": 8.0,
+     "fit": 9.0,
+     "weight": 5,
+     "weight_why": "The README says the oracle defines the cage.",
+     "craft_note": "Unchanged: 8 tests tied to named invariants (tests/test_protocol_gate.py:44-162); the 9.5 floor in the docstring (line 16) is untested and the comment at line 67 still calls a well-formed list malformed.",
+     "fit_note": "Each of the five invariants in README.md:17-35 has at least one test.",
+     "evidence": [
+      "tests/test_protocol_gate.py:44",
+      "tests/test_protocol_gate.py:159",
+      "tests/test_protocol_gate.py:16"
+     ],
+     "planned": "Every sentence of the oracle docstring has a test, and every comment is true.",
+     "v1": [
+      {
+       "id": "each-invariant",
+       "text": "Each invariant has at least one test",
+       "met": true
+      },
+      {
+       "id": "docstring-true",
+       "text": "The oracle docstring matches what the tests check",
+       "met": false
+      }
+     ],
+     "next": "Owner decides whether the 9.5 floor is the gate's or the human's, then align the docstring (docstring-true).",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "branch-coverage",
+     "name": "Fail-closed branch coverage",
+     "craft": 5.5,
+     "fit": 6.5,
+     "weight": 4,
+     "weight_why": "The guards that make the gate fail closed are what a safety reviewer probes first.",
+     "craft_note": "Tests unchanged: under the trace module 32 lines of protocol_gate.py still never run (guards at lines 78-219, plus 255 and 257). The README now states this with its method and date (README.md:56-59) instead of fully-tested.",
+     "fit_note": "The claim is now honest; the fail-closed guards are still the least tested part.",
+     "evidence": [
+      "protocol_gate.py:78",
+      "protocol_gate.py:255",
+      "README.md:56"
+     ],
+     "planned": "Every guard branch runs in at least one test.",
+     "v1": [
+      {
+       "id": "guards-tested",
+       "text": "Every early-return guard runs in a test",
+       "met": false
+      },
+      {
+       "id": "claim-honest",
+       "text": "The README test claim matches measured coverage",
+       "met": true
+      }
+     ],
+     "next": "Add tests for every guard branch (guards-tested) once the owner agrees to change the published test count.",
+     "cost": "M",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "runner",
+     "name": "Local check script",
+     "craft": 8.0,
+     "fit": 8.5,
+     "weight": 3,
+     "weight_why": "The house rule replaces CI with this script, so it is the only gate on changes.",
+     "craft_note": "Script unchanged (bin/check.sh:3-6); 8 passed in 0.01s at this head. The README now names it as the check and says there is no CI by design (README.md:51-54). No lint or type step.",
+     "fit_note": "Fits the no-CI rule; a cold reviewer sees no CI signal on the repo page.",
+     "evidence": [
+      "bin/check.sh:3",
+      "README.md:54",
+      "CLAUDE.md:26"
+     ],
+     "planned": "One local command runs tests, lint and types.",
+     "v1": [
+      {
+       "id": "runs",
+       "text": "The script runs the suite from any directory",
+       "met": true
+      },
+      {
+       "id": "lint-step",
+       "text": "The script also runs lint and type checks when the tools are present",
+       "met": false
+      }
+     ],
+     "next": "Add optional ruff and mypy steps to bin/check.sh (lint-step) after the lint findings are settled.",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "docs",
+   "name": "Repo documentation",
+   "why": "A reviewer opens the README cold from the portfolio and must understand and try the gate in two minutes.",
+   "categories": [
+    {
+     "id": "readme",
+     "name": "README first screen",
+     "craft": 8.5,
+     "fit": 8.5,
+     "weight": 5,
+     "weight_why": "The portfolio links here; the README is the first thing read.",
+     "craft_note": "What and why (README.md:3-10), a status line (15-17), requirements (41-45), a runnable example whose printed output was checked at this head (61-96), fact keys (99-111), verdicts (115-124) and a files list (126-135). The example sits below the five invariants, so the first screen still has no code.",
+     "fit_note": "A reviewer can now understand and try the gate from the README alone.",
+     "evidence": [
+      "README.md:15",
+      "README.md:61",
+      "README.md:126"
+     ],
+     "planned": "What, why, a runnable example with its output, requirements, files, status.",
+     "v1": [
+      {
+       "id": "what-why",
+       "text": "First paragraph says what it is and why",
+       "met": true
+      },
+      {
+       "id": "usage",
+       "text": "A runnable evaluate() example with its real output",
+       "met": true
+      },
+      {
+       "id": "requirements",
+       "text": "Python version and test dependency are stated",
+       "met": true
+      },
+      {
+       "id": "status",
+       "text": "A plain status line says what is done and what is off",
+       "met": true
+      },
+      {
+       "id": "example-early",
+       "text": "A short call example appears in the first screen",
+       "met": false
+      }
+     ],
+     "next": "Move a two-line call example near the top (example-early).",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "claims",
+     "name": "Claims match the code",
+     "craft": 8.0,
+     "fit": 8.0,
+     "weight": 4,
+     "weight_why": "A safety repo loses trust fast if one claim is loose.",
+     "craft_note": "README.md:4 now says tested, and the coverage gap is stated with its number (README.md:56-59). The oracle docstring (tests/test_protocol_gate.py:16) still says Tier-3 needs 9.5 while protocol_gate.py:214-215 escalates any tier3 change. Line count (257) and run time (0.01s) hold.",
+     "fit_note": "Honest limits are the repo's stated stance (README.md:43-53); two claims run ahead of the code.",
+     "evidence": [
+      "README.md:4",
+      "README.md:56",
+      "tests/test_protocol_gate.py:16"
+     ],
+     "planned": "Every number and adjective in the README and oracle is checkable and true.",
+     "v1": [
+      {
+       "id": "fully-tested",
+       "text": "No overclaim of test coverage",
+       "met": true
+      },
+      {
+       "id": "numbers-hold",
+       "text": "Line count and run time claims hold",
+       "met": true
+      },
+      {
+       "id": "tier3-docstring",
+       "text": "The oracle's Tier-3 sentence matches the code",
+       "met": false
+      }
+     ],
+     "next": "Align the Tier-3 sentence after the owner's call (tier3-docstring).",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "api-docs",
+     "name": "Docstrings and fact keys",
+     "craft": 8.0,
+     "fit": 8.5,
+     "weight": 3,
+     "weight_why": "A caller needs the fact keys to use evaluate().",
+     "craft_note": "All 14 fact keys evaluate() reads are listed with their meaning in README.md:99-111, checked against protocol_gate.py:227-254. The evaluate() docstring itself still lists none.",
+     "fit_note": "The input side of the contract is now written down.",
+     "evidence": [
+      "README.md:99",
+      "protocol_gate.py:225"
+     ],
+     "planned": "Every fact key is listed with its type and meaning.",
+     "v1": [
+      {
+       "id": "facts-listed",
+       "text": "Every fact key evaluate() reads is listed with its meaning",
+       "met": true
+      },
+      {
+       "id": "docstring-keys",
+       "text": "The evaluate() docstring lists its keys",
+       "met": false
+      }
+     ],
+     "next": "Owner decides whether to touch the gate file for a docstring (docstring-keys).",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "agent-guide",
+     "name": "Agent guidance (CLAUDE.md)",
+     "craft": 9.0,
+     "fit": 9.0,
+     "weight": 1,
+     "weight_why": "Helps agents working on the repo; a reviewer rarely reads it.",
+     "craft_note": "CLAUDE.md:9-38 gives test command, layout, house rules and invariants, and now names .github/polish/ as the review folder (line 21). The '8 passed' line (13) will need an update when tests are added.",
+     "fit_note": "Keeps agent work inside the house rules.",
+     "evidence": [
+      "CLAUDE.md:21",
+      "CLAUDE.md:13"
+     ],
+     "planned": "Layout names every folder, including review docs.",
+     "v1": [
+      {
+       "id": "polish-path",
+       "text": "Layout names the review docs folder",
+       "met": true
+      }
+     ],
+     "next": "Hold the row where it is.",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "page",
+   "name": "Published write-up",
+   "why": "The write-up is what most readers see; it must be clear and agree with the code.",
+   "categories": [
+    {
+     "id": "writing",
+     "name": "Write-up clarity",
+     "craft": 8.5,
+     "fit": 9.0,
+     "weight": 4,
+     "weight_why": "The page is linked from the repo and is the argument for the design.",
+     "craft_note": "A box for forwarded readers (docs/index.md:12-16), one idea per section (lines 25-81), plain words, about 1250 words for a stated 5 min read. Some paragraphs run long (line 27).",
+     "fit_note": "Explains both the gate and why the acting half is off, which is the repo's point.",
+     "evidence": [
+      "docs/index.md:12",
+      "docs/index.md:65"
+     ],
+     "planned": "A stranger gets the idea from the first screen and every section earns its place.",
+     "v1": [
+      {
+       "id": "plain",
+       "text": "Plain words with a summary for a non-technical reader",
+       "met": true
+      }
+     ],
+     "next": "Hold the row where it is.",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "medium"
+    },
+    {
+     "id": "consistency",
+     "name": "Page matches the code",
+     "craft": 8.5,
+     "fit": 9.0,
+     "weight": 4,
+     "weight_why": "A published claim that the code contradicts is the worst kind of gap here.",
+     "craft_note": "Stage order on the page (docs/index.md:49-55) matches protocol_gate.py:227-245; 'eight tests' matches; the dependency sentence now says the gate has no dependencies beyond the standard library (line 75). The live page was not rebuilt or viewed here.",
+     "fit_note": "Every checked claim on the page now matches the repo.",
+     "evidence": [
+      "docs/index.md:49",
+      "docs/index.md:75",
+      "protocol_gate.py:227"
+     ],
+     "planned": "Every claim on the page can be checked against the repo.",
+     "v1": [
+      {
+       "id": "order",
+       "text": "Described stage order matches the code",
+       "met": true
+      },
+      {
+       "id": "deps-wording",
+       "text": "The dependency sentence is exact",
+       "met": true
+      }
+     ],
+     "next": "Hold the row where it is.",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    },
+    {
+     "id": "layout",
+     "name": "Page layout and metadata",
+     "craft": 8.0,
+     "fit": 8.0,
+     "weight": 2,
+     "weight_why": "Shared look comes from the hub site; this repo only owns the layout file.",
+     "craft_note": "docs/_layouts/default.html has lang, a skip link (line 50), Open Graph and JSON-LD data (lines 12-47) and a no-flash theme script (line 38). Styles and fonts load from the hub site (line 40), which this environment could not reach, so the live render is unverified.",
+     "fit_note": "Matches the other research notes, so the page reads as part of a series.",
+     "evidence": [
+      "docs/_layouts/default.html:50",
+      "docs/_layouts/default.html:40"
+     ],
+     "planned": "The page renders and passes an accessibility check in a real browser.",
+     "v1": [
+      {
+       "id": "meta",
+       "text": "Title, description, social and structured data are set",
+       "met": true
+      },
+      {
+       "id": "render-checked",
+       "text": "The live page was rendered and checked in a real browser",
+       "met": false
+      }
+     ],
+     "next": "Check the live page in a real browser (render-checked).",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "medium"
+    },
+    {
+     "id": "privacy",
+     "name": "Privacy and scope",
+     "craft": 8.5,
+     "fit": 8.5,
+     "weight": 3,
+     "weight_why": "A public repo extracted from a private system must not leak the private side.",
+     "craft_note": "No employer or client names in the tree (grep). The private half is described only in general terms (README.md:45-53). The page carries a contact card the owner chose to publish (docs/index.md:18-21).",
+     "fit_note": "The public/private split is stated plainly and kept.",
+     "evidence": [
+      "README.md:45",
+      "docs/index.md:18"
+     ],
+     "planned": "Nothing private is published beyond what the owner chose.",
+     "v1": [
+      {
+       "id": "no-employer",
+       "text": "No employer, client or private-system detail in the tree",
+       "met": true
+      },
+      {
+       "id": "contact-reviewed",
+       "text": "The owner has confirmed the published contact details",
+       "met": false
+      }
+     ],
+     "next": "Owner confirms the contact card is intended (contact-reviewed).",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "ops",
+   "name": "Engineering basics",
+   "why": "The small things a reviewer checks to judge care: can I install it, does it lint, is the tree clean.",
+   "categories": [
+    {
+     "id": "packaging",
+     "name": "Dependencies and Python version",
+     "craft": 6.5,
+     "fit": 7.5,
+     "weight": 3,
+     "weight_why": "A reviewer who cannot run the tests on the first try stops reading.",
+     "craft_note": "The README now states Python 3.11+ (because of datetime.UTC, protocol_gate.py:20) and pytest (README.md:41-45). Nothing machine-readable declares them: no pyproject.toml or requirements file.",
+     "fit_note": "A reviewer knows what to install before the first run.",
+     "evidence": [
+      "README.md:43",
+      "protocol_gate.py:20"
+     ],
+     "planned": "Requirements are stated and declared in a standard file.",
+     "v1": [
+      {
+       "id": "stated",
+       "text": "The README states the Python version and test dependency",
+       "met": true
+      },
+      {
+       "id": "declared",
+       "text": "A pyproject.toml declares them",
+       "met": false
+      }
+     ],
+     "next": "Add a pyproject.toml if the owner wants one (declared).",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "lint",
+     "name": "Lint and types",
+     "craft": 7.0,
+     "fit": 7.0,
+     "weight": 2,
+     "weight_why": "Signals care, but correctness is carried by the tests.",
+     "craft_note": "mypy --strict still clean. ruff check still reports FURB188 at protocol_gate.py:96; ruff format would change 3 files, the same 3 as at BASE (the README example was formatted). No lint config.",
+     "fit_note": "Readable as is; a reviewer running ruff sees one finding.",
+     "evidence": [
+      "protocol_gate.py:96"
+     ],
+     "planned": "ruff check and ruff format --check pass under a committed config.",
+     "v1": [
+      {
+       "id": "types",
+       "text": "mypy --strict is clean",
+       "met": true
+      },
+      {
+       "id": "lint-clean",
+       "text": "ruff check passes",
+       "met": false
+      }
+     ],
+     "next": "Fix FURB188 and pick a format config (lint-clean). The gate file is gate-listed, so this waits for the owner.",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "hygiene",
+     "name": "Repo hygiene and metadata",
+     "craft": 9.0,
+     "fit": 9.0,
+     "weight": 2,
+     "weight_why": "Small, but a stray file or empty description reads as neglect.",
+     "craft_note": ".gitignore covers caches (lines 1-4); 11 tracked files outside the review folder, none stray; the README now lists every file and folder (README.md:126-135). Repo metadata unchanged.",
+     "fit_note": "A tidy tree matches the small-and-finished framing.",
+     "evidence": [
+      ".gitignore:1",
+      "README.md:126"
+     ],
+     "planned": "Clean tree, and the README names every file.",
+     "v1": [
+      {
+       "id": "no-stray",
+       "text": "No stray or generated files tracked",
+       "met": true
+      },
+      {
+       "id": "files-listed",
+       "text": "The README lists what each file is",
+       "met": true
+      }
+     ],
+     "next": "Hold the row where it is.",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    }
+   ]
+  }
+ ]
+}

@@ -123,6 +123,10 @@
         {
           "id": "status",
           "text": "A plain status line says what is done and what is off"
+        },
+        {
+          "id": "example-early",
+          "text": "A short call example appears in the first screen"
         }
       ],
       "craft": []
@@ -136,6 +140,10 @@
         {
           "id": "numbers-hold",
           "text": "Line count and run time claims hold"
+        },
+        {
+          "id": "tier3-docstring",
+          "text": "The oracle's Tier-3 sentence matches the code"
         }
       ],
       "craft": []
@@ -145,6 +153,10 @@
         {
           "id": "facts-listed",
           "text": "Every fact key evaluate() reads is listed with its meaning"
+        },
+        {
+          "id": "docstring-keys",
+          "text": "The evaluate() docstring lists its keys"
         }
       ],
       "craft": []

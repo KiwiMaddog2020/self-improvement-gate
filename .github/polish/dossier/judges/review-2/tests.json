@@ -1,0 +1,60 @@
+{
+  "snap": "review-2",
+  "area": "tests",
+  "judge": "Polish rater, round 1",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate_postround.md",
+  "rows": [
+    {
+      "id": "tests.invariant-map",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 9.0, weight 5. Unchanged: 8 tests tied to named invariants (tests/test_protocol_gate.py:44-162); the 9.5 floor in the docstring (line 16) is untested and the comment at line 67 still calls a well-formed list malformed. Each of the five invariants in README.md:17-35 has at least one test.",
+      "next": "Owner decides whether the 9.5 floor is the gate's or the human's, then align the docstring (docstring-true).",
+      "confidence": "high",
+      "evidence": [
+        "tests/test_protocol_gate.py:44",
+        "tests/test_protocol_gate.py:159",
+        "tests/test_protocol_gate.py:16"
+      ],
+      "v1": {
+        "each-invariant": true,
+        "docstring-true": false
+      }
+    },
+    {
+      "id": "tests.branch-coverage",
+      "quality": 60,
+      "vision": 0,
+      "why": "Polish craft 5.5, fit 6.5, weight 4. Tests unchanged: under the trace module 32 lines of protocol_gate.py still never run (guards at lines 78-219, plus 255 and 257). The README now states this with its method and date (README.md:56-59) instead of fully-tested. The claim is now honest; the fail-closed guards are still the least tested part.",
+      "next": "Add tests for every guard branch (guards-tested) once the owner agrees to change the published test count.",
+      "confidence": "high",
+      "evidence": [
+        "protocol_gate.py:78",
+        "protocol_gate.py:255",
+        "README.md:56"
+      ],
+      "v1": {
+        "guards-tested": false,
+        "claim-honest": true
+      }
+    },
+    {
+      "id": "tests.runner",
+      "quality": 83,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.5, weight 3. Script unchanged (bin/check.sh:3-6); 8 passed in 0.01s at this head. The README now names it as the check and says there is no CI by design (README.md:51-54). No lint or type step. Fits the no-CI rule; a cold reviewer sees no CI signal on the repo page.",
+      "next": "Add optional ruff and mypy steps to bin/check.sh (lint-step) after the lint findings are settled.",
+      "confidence": "high",
+      "evidence": [
+        "bin/check.sh:3",
+        "README.md:54",
+        "CLAUDE.md:26"
+      ],
+      "v1": {
+        "runs": true,
+        "lint-step": false
+      }
+    }
+  ]
+}

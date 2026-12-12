@@ -1,0 +1,73 @@
+{
+  "snap": "review-2",
+  "area": "page",
+  "judge": "Polish rater, round 1",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate_postround.md",
+  "rows": [
+    {
+      "id": "page.writing",
+      "quality": 88,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 9.0, weight 4. A box for forwarded readers (docs/index.md:12-16), one idea per section (lines 25-81), plain words, about 1250 words for a stated 5 min read. Some paragraphs run long (line 27). Explains both the gate and why the acting half is off, which is the repo's point.",
+      "next": "Hold the row where it is.",
+      "confidence": "medium",
+      "evidence": [
+        "docs/index.md:12",
+        "docs/index.md:65"
+      ],
+      "v1": {
+        "plain": true
+      }
+    },
+    {
+      "id": "page.consistency",
+      "quality": 88,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 9.0, weight 4. Stage order on the page (docs/index.md:49-55) matches protocol_gate.py:227-245; 'eight tests' matches; the dependency sentence now says the gate has no dependencies beyond the standard library (line 75). The live page was not rebuilt or viewed here. Every checked claim on the page now matches the repo.",
+      "next": "Hold the row where it is.",
+      "confidence": "high",
+      "evidence": [
+        "docs/index.md:49",
+        "docs/index.md:75",
+        "protocol_gate.py:227"
+      ],
+      "v1": {
+        "order": true,
+        "deps-wording": true
+      }
+    },
+    {
+      "id": "page.layout",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.0, weight 2. docs/_layouts/default.html has lang, a skip link (line 50), Open Graph and JSON-LD data (lines 12-47) and a no-flash theme script (line 38). Styles and fonts load from the hub site (line 40), which this environment could not reach, so the live render is unverified. Matches the other research notes, so the page reads as part of a series.",
+      "next": "Check the live page in a real browser (render-checked).",
+      "confidence": "medium",
+      "evidence": [
+        "docs/_layouts/default.html:50",
+        "docs/_layouts/default.html:40"
+      ],
+      "v1": {
+        "meta": true,
+        "render-checked": false
+      }
+    },
+    {
+      "id": "page.privacy",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 3. No employer or client names in the tree (grep). The private half is described only in general terms (README.md:45-53). The page carries a contact card the owner chose to publish (docs/index.md:18-21). The public/private split is stated plainly and kept.",
+      "next": "Owner confirms the contact card is intended (contact-reviewed).",
+      "confidence": "high",
+      "evidence": [
+        "README.md:45",
+        "docs/index.md:18"
+      ],
+      "v1": {
+        "no-employer": true,
+        "contact-reviewed": false
+      }
+    }
+  ]
+}
