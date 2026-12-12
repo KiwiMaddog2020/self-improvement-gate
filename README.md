@@ -70,8 +70,12 @@ facts = {
     "organ": "organ-a",
     "ledger": [
         {"type": "fg_approval", "organ": "organ-a", "signed_by": "human"},
-        {"type": "hold_evidence", "organ": "organ-a",
-         "hold_start": "2026-04-01T00:00:00Z", "sample_n": 50},
+        {
+            "type": "hold_evidence",
+            "organ": "organ-a",
+            "hold_start": "2026-04-01T00:00:00Z",
+            "sample_n": 50,
+        },
     ],
     "now_ts": "2026-06-01T00:00:00Z",
     "min_weeks": 4,
