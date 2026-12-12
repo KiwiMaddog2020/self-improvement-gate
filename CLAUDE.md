@@ -18,6 +18,7 @@ proposal and returns a verdict. It never writes.
 - tests/: the oracle, test_protocol_gate.py.
 - docs/: GitHub Pages source for the write-up (the only published folder).
 - bin/: local check script.
+- .github/polish/: Polish review docs and their dossier (not published; keep review files out of docs/).
 
 ## House rules
 
