@@ -1,0 +1,249 @@
+{
+  "game": "self-improvement-gate",
+  "version": 2,
+  "rows": {
+    "gate.purity": {
+      "v1": [
+        {
+          "id": "no-io",
+          "text": "The gate module does no I/O"
+        },
+        {
+          "id": "purity-test",
+          "text": "A test pins the no-I/O rule"
+        }
+      ],
+      "craft": []
+    },
+    "gate.stage-order": {
+      "v1": [
+        {
+          "id": "ordered",
+          "text": "Stages run in the documented order"
+        },
+        {
+          "id": "all-verdicts-tested",
+          "text": "Every verdict and reason pair has a test"
+        }
+      ],
+      "craft": []
+    },
+    "gate.fail-closed": {
+      "v1": [
+        {
+          "id": "junk-closed",
+          "text": "Malformed input never yields promote_eligible"
+        },
+        {
+          "id": "ledger-once",
+          "text": "The ledger is read once, so entry order cannot change the result"
+        }
+      ],
+      "craft": []
+    },
+    "gate.path-match": {
+      "v1": [
+        {
+          "id": "traversal",
+          "text": "Traversal and junk paths fail closed"
+        },
+        {
+          "id": "held-item",
+          "text": "The held security item is fixed or stated as the caller's job"
+        }
+      ],
+      "craft": []
+    },
+    "gate.limits": {
+      "v1": [
+        {
+          "id": "documented",
+          "text": "The README says which constants the gate reads"
+        },
+        {
+          "id": "tier3-floor",
+          "text": "The 9.5 Tier-3 floor is enforced or stated as the human's job"
+        }
+      ],
+      "craft": []
+    },
+    "tests.invariant-map": {
+      "v1": [
+        {
+          "id": "each-invariant",
+          "text": "Each invariant has at least one test"
+        },
+        {
+          "id": "docstring-true",
+          "text": "The oracle docstring matches what the tests check"
+        }
+      ],
+      "craft": []
+    },
+    "tests.branch-coverage": {
+      "v1": [
+        {
+          "id": "guards-tested",
+          "text": "Every early-return guard runs in a test"
+        },
+        {
+          "id": "claim-honest",
+          "text": "The README test claim matches measured coverage"
+        }
+      ],
+      "craft": []
+    },
+    "tests.runner": {
+      "v1": [
+        {
+          "id": "runs",
+          "text": "The script runs the suite from any directory"
+        },
+        {
+          "id": "lint-step",
+          "text": "The script also runs lint and type checks when the tools are present"
+        }
+      ],
+      "craft": []
+    },
+    "docs.readme": {
+      "v1": [
+        {
+          "id": "what-why",
+          "text": "First paragraph says what it is and why"
+        },
+        {
+          "id": "usage",
+          "text": "A runnable evaluate() example with its real output"
+        },
+        {
+          "id": "requirements",
+          "text": "Python version and test dependency are stated"
+        },
+        {
+          "id": "status",
+          "text": "A plain status line says what is done and what is off"
+        }
+      ],
+      "craft": []
+    },
+    "docs.claims": {
+      "v1": [
+        {
+          "id": "fully-tested",
+          "text": "No overclaim of test coverage"
+        },
+        {
+          "id": "numbers-hold",
+          "text": "Line count and run time claims hold"
+        }
+      ],
+      "craft": []
+    },
+    "docs.api-docs": {
+      "v1": [
+        {
+          "id": "facts-listed",
+          "text": "Every fact key evaluate() reads is listed with its meaning"
+        }
+      ],
+      "craft": []
+    },
+    "docs.agent-guide": {
+      "v1": [
+        {
+          "id": "polish-path",
+          "text": "Layout names the review docs folder"
+        }
+      ],
+      "craft": []
+    },
+    "page.writing": {
+      "v1": [
+        {
+          "id": "plain",
+          "text": "Plain words with a summary for a non-technical reader"
+        }
+      ],
+      "craft": []
+    },
+    "page.consistency": {
+      "v1": [
+        {
+          "id": "order",
+          "text": "Described stage order matches the code"
+        },
+        {
+          "id": "deps-wording",
+          "text": "The dependency sentence is exact"
+        }
+      ],
+      "craft": []
+    },
+    "page.layout": {
+      "v1": [
+        {
+          "id": "meta",
+          "text": "Title, description, social and structured data are set"
+        },
+        {
+          "id": "render-checked",
+          "text": "The live page was rendered and checked in a real browser"
+        }
+      ],
+      "craft": []
+    },
+    "page.privacy": {
+      "v1": [
+        {
+          "id": "no-employer",
+          "text": "No employer, client or private-system detail in the tree"
+        },
+        {
+          "id": "contact-reviewed",
+          "text": "The owner has confirmed the published contact details"
+        }
+      ],
+      "craft": []
+    },
+    "ops.packaging": {
+      "v1": [
+        {
+          "id": "stated",
+          "text": "The README states the Python version and test dependency"
+        },
+        {
+          "id": "declared",
+          "text": "A pyproject.toml declares them"
+        }
+      ],
+      "craft": []
+    },
+    "ops.lint": {
+      "v1": [
+        {
+          "id": "types",
+          "text": "mypy --strict is clean"
+        },
+        {
+          "id": "lint-clean",
+          "text": "ruff check passes"
+        }
+      ],
+      "craft": []
+    },
+    "ops.hygiene": {
+      "v1": [
+        {
+          "id": "no-stray",
+          "text": "No stray or generated files tracked"
+        },
+        {
+          "id": "files-listed",
+          "text": "The README lists what each file is"
+        }
+      ],
+      "craft": []
+    }
+  }
+}

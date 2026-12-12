@@ -1,0 +1,56 @@
+{
+  "snap": "review-1",
+  "area": "ops",
+  "judge": "Polish rater, round 0",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate.md",
+  "rows": [
+    {
+      "id": "ops.packaging",
+      "quality": 55,
+      "vision": 0,
+      "why": "Polish craft 5.0, fit 6.0, weight 3. No pyproject.toml or requirements file. The tests need pytest. protocol_gate.py:20 imports datetime.UTC, which needs Python 3.11 or newer; nothing says so. The run line (README.md:40) works only on a machine that already has pytest and a recent Python.",
+      "next": "State requirements in the README (stated); a pyproject.toml (declared) is the owner's call.",
+      "confidence": "high",
+      "evidence": [
+        "protocol_gate.py:20",
+        "README.md:40"
+      ],
+      "v1": {
+        "stated": false,
+        "declared": false
+      }
+    },
+    {
+      "id": "ops.lint",
+      "quality": 70,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 7.0, weight 2. mypy --strict is clean on both modules. ruff 0.16.9 reports one finding (FURB188, protocol_gate.py:96) and would reformat 3 files. No lint config in the repo. Readable as is; a reviewer running ruff sees one finding.",
+      "next": "Fix FURB188 and pick a format config (lint-clean). The gate file is gate-listed, so this waits for the owner.",
+      "confidence": "high",
+      "evidence": [
+        "protocol_gate.py:96"
+      ],
+      "v1": {
+        "types": true,
+        "lint-clean": false
+      }
+    },
+    {
+      "id": "ops.hygiene",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 2. .gitignore covers caches (lines 1-4). 11 tracked files, none stray or generated. GitHub description, homepage and four topics are set. The README does not say what each file is. A tidy tree matches the small-and-finished framing.",
+      "next": "Add a short files list to the README (files-listed).",
+      "confidence": "high",
+      "evidence": [
+        ".gitignore:1",
+        "README.md:43"
+      ],
+      "v1": {
+        "no-stray": true,
+        "files-listed": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "snap": "review-1",
+  "area": "gate",
+  "judge": "Polish rater, round 0",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate.md",
+  "rows": [
+    {
+      "id": "gate.purity",
+      "quality": 93,
+      "vision": 0,
+      "why": "Polish craft 9.0, fit 9.5, weight 5. Imports are standard library only (protocol_gate.py:15-23). No open, write, subprocess or environment read anywhere in the 257 lines. mypy --strict passes on both modules. Nothing pins this in a test. Serves the stated objective directly (README.md:8-10, CLAUDE.md:32).",
+      "next": "Add a test that bans I/O imports in the gate (purity-test). It changes the published test count, so it waits for the owner.",
+      "confidence": "high",
+      "evidence": [
+        "protocol_gate.py:15",
+        "CLAUDE.md:32",
+        "README.md:8"
+      ],
+      "v1": {
+        "no-io": true,
+        "purity-test": false
+      }
+    },
+    {
+      "id": "gate.stage-order",
+      "quality": 88,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 9.0, weight 5. evaluate() runs measure, prove, hold, gate-edit, cross-model and bar checks in that order, each with its own verdict, reason and stage (protocol_gate.py:225-257). The best verdict is promote_eligible (line 256). The human_required branch (lines 254-255) and the loop verdict (line 257) never run in the suite. Matches invariants 1, 2 and 5 as written in README.md:20-35.",
+      "next": "Pin the human_required and loop verdicts with tests (all-verdicts-tested), with the owner's consent.",
+      "confidence": "high",
+      "evidence": [
+        "protocol_gate.py:225",
+        "README.md:20"
+      ],
+      "v1": {
+        "ordered": true,
+        "all-verdicts-tested": false
+      }
+    },
+    {
+      "id": "gate.fail-closed",
+      "quality": 78,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 8.0, weight 4. Junk input returns False or None at every entry point (protocol_gate.py:76-130, 133-209). The ledger is read twice (lines 232 and 235), so a one-shot iterator gives an order-dependent result; it still fails closed. min_weeks=0 and min_n=0 are accepted (line 188). Fail-closed behavior is invariant 3 (README.md:27-29) and is mostly delivered.",
+      "next": "Owner decision: read the ledger into a list once in evaluate (ledger-once). The gate file is itself gate-listed, so this is not a cleanup change.",
+      "confidence": "high",
+      "evidence": [
+        "protocol_gate.py:101",
+        "protocol_gate.py:232",
+        "protocol_gate.py:188"
+      ],
+      "v1": {
+        "junk-closed": true,
+        "ledger-once": false
+      }
+    },
+    {
+      "id": "gate.path-match",
+      "quality": 70,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 7.0, weight 5. Paths are normalized and traversal is refused (protocol_gate.py:87-98). Changed paths are matched against the globs at line 128. A security item in this area is held for the owner. The self-protecting claim (README.md:22-26) holds for clean input; the held item limits how far it holds.",
+      "next": "Owner decision on the held security item (held-item).",
+      "confidence": "medium",
+      "evidence": [
+        "protocol_gate.py:87",
+        "protocol_gate.py:128",
+        "README.md:22"
+      ],
+      "v1": {
+        "traversal": true,
+        "held-item": false
+      }
+    },
+    {
+      "id": "gate.limits",
+      "quality": 60,
+      "vision": 0,
+      "why": "Polish craft 6.0, fit 6.0, weight 2. protocol_limits.py:10-19 defines eight constants and the gate reads two (protocol_gate.py:23). TIER3_HUMAN_SCORE_MIN (line 12) is named in the oracle docstring (tests/test_protocol_gate.py:16) but no code checks it. Unused constants make a reader guess what is enforced, and the README does not say.",
+      "next": "Document which constants the gate reads (documented). Owner decides on tier3-floor.",
+      "confidence": "high",
+      "evidence": [
+        "protocol_limits.py:10",
+        "protocol_gate.py:23",
+        "tests/test_protocol_gate.py:16"
+      ],
+      "v1": {
+        "documented": false,
+        "tier3-floor": false
+      }
+    }
+  ]
+}
