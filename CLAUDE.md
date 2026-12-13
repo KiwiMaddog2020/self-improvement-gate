@@ -9,7 +9,7 @@ proposal and returns a verdict. It never writes.
 ## Build, test, run
 
 - `bash bin/check.sh` runs the suite (set `PYTHON=/path/to/python` if needed).
-- `python3 -m pytest tests -q` expects 8 passed.
+- `python3 -m pytest tests -q` expects 9 passed.
 
 ## Layout
 

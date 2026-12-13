@@ -37,7 +37,7 @@ defines the cage, and the gate exists to satisfy it:
 ## Run it
 
 ```bash
-python3 -m pytest tests -q   # 8 passed, no I/O, ~0.02s
+python3 -m pytest tests -q   # 9 passed, no I/O, ~0.02s
 ```
 
 ## What is here, and what is not

@@ -34,7 +34,7 @@ _PRINCIPAL_ALIASES: dict[str, str] = {
     "gpt5": "codex",
     "gpt55": "codex",
     "openai": "codex",
-    # Claude family. Opus/Sonnet/Haiku are the same family for independence.
+    # Claude family. Opus/Sonnet/Haiku/Fable are the same family for independence.
     "claude": "claude",
     "claudecode": "claude",
     "claudereview": "claude",
@@ -43,6 +43,13 @@ _PRINCIPAL_ALIASES: dict[str, str] = {
     "opusreview": "claude",
     "sonnet": "claude",
     "haiku": "claude",
+    "fable": "claude",
+    # Current full model ids (December 2026), as a harness may report them.
+    # Keys are normalized: lowercase, non-alphanumerics stripped.
+    "claudehaiku55": "claude",
+    "claudesonnet55": "claude",
+    "claudeopus55": "claude",
+    "claudefable52": "claude",
     # Human signer/operator family. A named operator resolves to the family.
     "kevin": "human",
     "human": "human",
