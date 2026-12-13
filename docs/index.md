@@ -80,6 +80,12 @@ python3 -m pytest tests -q   # 8 passed
 
 The tests came first and are the real specification; the gate exists only to satisfy them. The other half stays private, the part that studies the live system's history and the part that would apply an approved change, because it reaches into a running system's internal state and, as above, has not earned the right to act on its own. What is public is the part worth trusting: a small, complete piece of code that knows it must never be the thing deciding it is allowed to change itself.
 
+## December 2026 update
+
+*Added 2026-12-13. The text above is unchanged.*
+
+The gate's closed list of who-is-who now recognizes the current Claude models by name and by full model id, so an independent review from any of them is credited to the right family instead of being rejected as unknown. The default did not move: a name the list does not know still fails closed. One new test pins that, so the suite is now nine tests (`9 passed`). Nothing else in the gate changed, and no model was run to make this update.
+
 ---
 
 <p class="byline"><em>I build agentic systems across multiple coding LLMs. More of my research notes are <a href="/">here</a>.</em></p>
