@@ -54,6 +54,20 @@ def test_cross_model_requires_a_different_independent_family():
         assert g._cross_model_ok(bad, "codex") is False, bad
 
 
+def test_current_claude_tiers_are_one_family_and_nothing_wider():
+    current = ("haiku", "sonnet", "opus", "fable",
+               "claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5", "claude-fable-5-2")
+    for name in current:
+        assert g._canonical_principal(name) == "claude", name
+        assert g._cross_model_ok(name, "codex") is True, name
+        assert g._cross_model_ok("human", name) is True, name
+        for other in current:
+            assert g._cross_model_ok(name, other) is False, (name, other)
+    # near-miss spellings still fail closed rather than guessing a family
+    for bad in ("claude-fable-9-9", "fables", "claude-opus", "opus-5-5"):
+        assert g._cross_model_ok(bad, "codex") is False, bad
+
+
 # -- _gate_untouched: a diff touching the cage is blocked (base-ref globs) -----
 
 def test_a_diff_touching_any_gate_file_is_not_untouched():

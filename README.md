@@ -47,13 +47,13 @@ defines the cage, and the gate exists to satisfy it:
 ## Run the tests
 
 ```bash
-python3 -m pytest tests -q   # 8 passed, no I/O, ~0.02s
+python3 -m pytest tests -q   # 9 passed, no I/O, ~0.02s
 bash bin/check.sh            # the same suite; set PYTHON=/path/to/python to choose an interpreter
 ```
 
 There is no CI by design; `bin/check.sh` is the check.
 
-The 8 tests pin each of the five invariants. Not every fail-closed guard has its
+The 9 tests pin each of the five invariants. Not every fail-closed guard has its
 own test yet: run under the standard-library `trace` module (2026-12-12), 32
 lines of `protocol_gate.py` never execute in the suite, nearly all of them early
 returns on malformed input.

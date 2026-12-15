@@ -9,7 +9,7 @@ proposal and returns a verdict. It never writes.
 ## Build, test, run
 
 - `bash bin/check.sh` runs the suite (set `PYTHON=/path/to/python` if needed).
-- `python3 -m pytest tests -q` expects 8 passed.
+- `python3 -m pytest tests -q` expects 9 passed.
 
 ## Layout
 
@@ -19,6 +19,7 @@ proposal and returns a verdict. It never writes.
 - docs/: GitHub Pages source for the write-up (the only published folder).
 - bin/: local check script.
 - .github/polish/: Polish review docs and their dossier (not published; keep review files out of docs/).
+- refresh/: dated upkeep records (plan and result per round).
 
 ## House rules
 
