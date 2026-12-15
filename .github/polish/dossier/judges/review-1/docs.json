@@ -1,0 +1,75 @@
+{
+  "snap": "review-1",
+  "area": "docs",
+  "judge": "Polish rater, round 0",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate.md",
+  "rows": [
+    {
+      "id": "docs.readme",
+      "quality": 73,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 7.5, weight 5. What and why in README.md:3-10, the five invariants at 15-35, a run line at 40. No example call of evaluate(), no list of verdicts, no Python version or pytest requirement. 'The note explains' (line 52) does not say which note. A reviewer gets the idea but cannot try the API from the README alone.",
+      "next": "Add usage, requirements and status sections (usage, requirements, status).",
+      "confidence": "high",
+      "evidence": [
+        "README.md:3",
+        "README.md:40",
+        "README.md:52"
+      ],
+      "v1": {
+        "what-why": true,
+        "usage": false,
+        "requirements": false,
+        "status": false
+      }
+    },
+    {
+      "id": "docs.claims",
+      "quality": 70,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 7.0, weight 4. README.md:4 says fully-tested while 32 gate lines never run. The oracle docstring (tests/test_protocol_gate.py:16) says Tier-3 needs 9.5 and a human, but protocol_gate.py:214-215 escalates any tier3 change whatever its score. The line count (257, README.md:8) and test time (0.03s, README.md:40) hold. Honest limits are the repo's stated stance (README.md:43-53); two claims run ahead of the code.",
+      "next": "Reword fully-tested (fully-tested) now; the Tier-3 docstring waits for the owner.",
+      "confidence": "high",
+      "evidence": [
+        "README.md:4",
+        "tests/test_protocol_gate.py:16",
+        "protocol_gate.py:214"
+      ],
+      "v1": {
+        "fully-tested": false,
+        "numbers-hold": true
+      }
+    },
+    {
+      "id": "docs.api-docs",
+      "quality": 73,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 7.5, weight 3. Module docstring (protocol_gate.py:1-11) and a docstring on each helper. evaluate() takes **facts and reads 14 keys (lines 227-254) that no docstring or doc lists. The repo is meant to be read as a contract; the input side of the contract is implicit.",
+      "next": "List the fact keys in the README (facts-listed), leaving the gate file untouched.",
+      "confidence": "high",
+      "evidence": [
+        "protocol_gate.py:1",
+        "protocol_gate.py:225"
+      ],
+      "v1": {
+        "facts-listed": false
+      }
+    },
+    {
+      "id": "docs.agent-guide",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 1. CLAUDE.md:9-37 gives the test command, layout, house rules and invariants. It does not say where review docs go. Keeps agent work inside the house rules.",
+      "next": "Add the .github/polish/ folder to the layout list (polish-path).",
+      "confidence": "high",
+      "evidence": [
+        "CLAUDE.md:9",
+        "CLAUDE.md:19"
+      ],
+      "v1": {
+        "polish-path": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "snap": "review-2",
+  "area": "gate",
+  "judge": "Polish rater, round 1",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate_postround.md",
+  "rows": [
+    {
+      "id": "gate.purity",
+      "quality": 93,
+      "vision": 0,
+      "why": "Polish craft 9.0, fit 9.5, weight 5. Unchanged at this head: imports are standard library only (protocol_gate.py:15-23), no open, write, subprocess or environment read in 257 lines, mypy --strict clean. The README now says so (README.md:44). Nothing pins this in a test. Serves the stated objective directly (README.md:8-10, CLAUDE.md:32).",
+      "next": "Add a test that bans I/O imports in the gate (purity-test). It changes the published test count, so it waits for the owner.",
+      "confidence": "high",
+      "evidence": [
+        "protocol_gate.py:15",
+        "CLAUDE.md:33",
+        "README.md:44"
+      ],
+      "v1": {
+        "no-io": true,
+        "purity-test": false
+      }
+    },
+    {
+      "id": "gate.stage-order",
+      "quality": 88,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 9.0, weight 5. Code unchanged: evaluate() runs the six checks in order with distinct verdicts (protocol_gate.py:225-257). The README now lists every verdict in run order (README.md:115-124). Lines 254-255 and 257 still never run in the suite. Matches invariants 1, 2 and 5 as written in README.md:20-35.",
+      "next": "Pin the human_required and loop verdicts with tests (all-verdicts-tested), with the owner's consent.",
+      "confidence": "high",
+      "evidence": [
+        "protocol_gate.py:225",
+        "README.md:115"
+      ],
+      "v1": {
+        "ordered": true,
+        "all-verdicts-tested": false
+      }
+    },
+    {
+      "id": "gate.fail-closed",
+      "quality": 78,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 8.0, weight 4. Code unchanged: junk input fails closed (protocol_gate.py:76-209); the ledger is still read twice (lines 232 and 235) and min_weeks=0, min_n=0 are accepted (line 188). The README now tells callers to pass a list (README.md:103), which documents the limit but does not remove it. Fail-closed behavior is invariant 3 (README.md:27-29) and is mostly delivered.",
+      "next": "Owner decision: read the ledger into a list once in evaluate (ledger-once). The gate file is itself gate-listed, so this is not a cleanup change.",
+      "confidence": "high",
+      "evidence": [
+        "protocol_gate.py:232",
+        "README.md:103"
+      ],
+      "v1": {
+        "junk-closed": true,
+        "ledger-once": false
+      }
+    },
+    {
+      "id": "gate.path-match",
+      "quality": 70,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 7.0, weight 5. Code unchanged: normalization and traversal refusal (protocol_gate.py:87-98), matching at line 128. The security item held for the owner is still open. The self-protecting claim (README.md:22-26) holds for clean input; the held item limits how far it holds.",
+      "next": "Owner decision on the held security item (held-item).",
+      "confidence": "medium",
+      "evidence": [
+        "protocol_gate.py:87",
+        "protocol_gate.py:128",
+        "README.md:22"
+      ],
+      "v1": {
+        "traversal": true,
+        "held-item": false
+      }
+    },
+    {
+      "id": "gate.limits",
+      "quality": 65,
+      "vision": 0,
+      "why": "Polish craft 6.0, fit 7.0, weight 2. Module unchanged: eight constants, two read by the gate (protocol_limits.py:10-19, protocol_gate.py:23); the 9.5 Tier-3 floor is still unenforced. The README now says which constants the gate reads (README.md:129-131). A reader no longer has to guess what is enforced; the unused constants remain.",
+      "next": "Owner decides whether the 9.5 floor is the gate's job (tier3-floor); then enforce it or remove it from the limits.",
+      "confidence": "high",
+      "evidence": [
+        "protocol_limits.py:10",
+        "protocol_gate.py:23",
+        "README.md:129"
+      ],
+      "v1": {
+        "documented": true,
+        "tier3-floor": false
+      }
+    }
+  ]
+}

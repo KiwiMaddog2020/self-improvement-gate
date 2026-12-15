@@ -1,0 +1,78 @@
+{
+  "snap": "review-2",
+  "area": "docs",
+  "judge": "Polish rater, round 1",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate_postround.md",
+  "rows": [
+    {
+      "id": "docs.readme",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 5. What and why (README.md:3-10), a status line (15-17), requirements (41-45), a runnable example whose printed output was checked at this head (61-96), fact keys (99-111), verdicts (115-124) and a files list (126-135). The example sits below the five invariants, so the first screen still has no code. A reviewer can now understand and try the gate from the README alone.",
+      "next": "Move a two-line call example near the top (example-early).",
+      "confidence": "high",
+      "evidence": [
+        "README.md:15",
+        "README.md:61",
+        "README.md:126"
+      ],
+      "v1": {
+        "what-why": true,
+        "usage": true,
+        "requirements": true,
+        "status": true,
+        "example-early": false
+      }
+    },
+    {
+      "id": "docs.claims",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.0, weight 4. README.md:4 now says tested, and the coverage gap is stated with its number (README.md:56-59). The oracle docstring (tests/test_protocol_gate.py:16) still says Tier-3 needs 9.5 while protocol_gate.py:214-215 escalates any tier3 change. Line count (257) and run time (0.01s) hold. Honest limits are the repo's stated stance (README.md:43-53); two claims run ahead of the code.",
+      "next": "Align the Tier-3 sentence after the owner's call (tier3-docstring).",
+      "confidence": "high",
+      "evidence": [
+        "README.md:4",
+        "README.md:56",
+        "tests/test_protocol_gate.py:16"
+      ],
+      "v1": {
+        "fully-tested": true,
+        "numbers-hold": true,
+        "tier3-docstring": false
+      }
+    },
+    {
+      "id": "docs.api-docs",
+      "quality": 83,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.5, weight 3. All 14 fact keys evaluate() reads are listed with their meaning in README.md:99-111, checked against protocol_gate.py:227-254. The evaluate() docstring itself still lists none. The input side of the contract is now written down.",
+      "next": "Owner decides whether to touch the gate file for a docstring (docstring-keys).",
+      "confidence": "high",
+      "evidence": [
+        "README.md:99",
+        "protocol_gate.py:225"
+      ],
+      "v1": {
+        "facts-listed": true,
+        "docstring-keys": false
+      }
+    },
+    {
+      "id": "docs.agent-guide",
+      "quality": 90,
+      "vision": 0,
+      "why": "Polish craft 9.0, fit 9.0, weight 1. CLAUDE.md:9-38 gives test command, layout, house rules and invariants, and now names .github/polish/ as the review folder (line 21). The '8 passed' line (13) will need an update when tests are added. Keeps agent work inside the house rules.",
+      "next": "Hold the row where it is.",
+      "confidence": "high",
+      "evidence": [
+        "CLAUDE.md:21",
+        "CLAUDE.md:13"
+      ],
+      "v1": {
+        "polish-path": true
+      }
+    }
+  ]
+}

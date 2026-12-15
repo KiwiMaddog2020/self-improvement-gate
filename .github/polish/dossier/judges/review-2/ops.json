@@ -1,0 +1,56 @@
+{
+  "snap": "review-2",
+  "area": "ops",
+  "judge": "Polish rater, round 1",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate_postround.md",
+  "rows": [
+    {
+      "id": "ops.packaging",
+      "quality": 70,
+      "vision": 0,
+      "why": "Polish craft 6.5, fit 7.5, weight 3. The README now states Python 3.11+ (because of datetime.UTC, protocol_gate.py:20) and pytest (README.md:41-45). Nothing machine-readable declares them: no pyproject.toml or requirements file. A reviewer knows what to install before the first run.",
+      "next": "Add a pyproject.toml if the owner wants one (declared).",
+      "confidence": "high",
+      "evidence": [
+        "README.md:43",
+        "protocol_gate.py:20"
+      ],
+      "v1": {
+        "stated": true,
+        "declared": false
+      }
+    },
+    {
+      "id": "ops.lint",
+      "quality": 70,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 7.0, weight 2. mypy --strict still clean. ruff check still reports FURB188 at protocol_gate.py:96; ruff format would change 3 files, the same 3 as at BASE (the README example was formatted). No lint config. Readable as is; a reviewer running ruff sees one finding.",
+      "next": "Fix FURB188 and pick a format config (lint-clean). The gate file is gate-listed, so this waits for the owner.",
+      "confidence": "high",
+      "evidence": [
+        "protocol_gate.py:96"
+      ],
+      "v1": {
+        "types": true,
+        "lint-clean": false
+      }
+    },
+    {
+      "id": "ops.hygiene",
+      "quality": 90,
+      "vision": 0,
+      "why": "Polish craft 9.0, fit 9.0, weight 2. .gitignore covers caches (lines 1-4); 11 tracked files outside the review folder, none stray; the README now lists every file and folder (README.md:126-135). Repo metadata unchanged. A tidy tree matches the small-and-finished framing.",
+      "next": "Hold the row where it is.",
+      "confidence": "high",
+      "evidence": [
+        ".gitignore:1",
+        "README.md:126"
+      ],
+      "v1": {
+        "no-stray": true,
+        "files-listed": true
+      }
+    }
+  ]
+}

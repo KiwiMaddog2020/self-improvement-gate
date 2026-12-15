@@ -72,7 +72,7 @@ I am not hiding that as a shortcoming. It is the design. The part that judges is
 
 ## What is in the repo
 
-The [repository](https://github.com/KiwiMaddog2020/self-improvement-gate) holds the pure gate and the tests that define what it must do: eight tests, zero outside dependencies, pinning all five rules and finishing in about a hundredth of a second.
+The [repository](https://github.com/KiwiMaddog2020/self-improvement-gate) holds the pure gate and the tests that define what it must do: eight tests pinning all five rules and finishing in about a hundredth of a second, and a gate with no dependencies beyond the Python standard library.
 
 ```bash
 python3 -m pytest tests -q   # 8 passed

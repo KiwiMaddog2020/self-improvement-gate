@@ -1,0 +1,1372 @@
+{
+ "schema": 3,
+ "game": "self-improvement-gate",
+ "title": "self-improvement-gate",
+ "eyebrow": "Polish dossier",
+ "updated": "2026-12-12T05:31Z",
+ "boards": [],
+ "review": {
+  "snapshots": [
+   {
+    "id": "review-1",
+    "date": "2026-12-12",
+    "label": "Polish round 0",
+    "sha": "297d7fae018e65fe16cf716bbf3f2dbc3d5c1de0",
+    "judges": "Polish rater",
+    "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate.md"
+   },
+   {
+    "id": "review-2",
+    "date": "2026-12-12",
+    "label": "Polish round 1",
+    "sha": "44ffedf495622623a30db1cbcf9385d8c2373b0d",
+    "judges": "Polish rater",
+    "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate_postround.md"
+   }
+  ],
+  "weights": {
+   "pillars": {
+    "gate": 21,
+    "tests": 12,
+    "docs": 13,
+    "page": 13,
+    "ops": 7
+   },
+   "cats": {
+    "gate.purity": 5,
+    "gate.stage-order": 5,
+    "gate.fail-closed": 4,
+    "gate.path-match": 5,
+    "gate.limits": 2,
+    "tests.invariant-map": 5,
+    "tests.branch-coverage": 4,
+    "tests.runner": 3,
+    "docs.readme": 5,
+    "docs.claims": 4,
+    "docs.api-docs": 3,
+    "docs.agent-guide": 1,
+    "page.writing": 4,
+    "page.consistency": 4,
+    "page.layout": 2,
+    "page.privacy": 3,
+    "ops.packaging": 3,
+    "ops.lint": 2,
+    "ops.hygiene": 2
+   },
+   "why": {
+    "gate": "The gate is the product. If it can be talked into a wrong verdict, nothing else matters.",
+    "tests": "The tests are the specification; the gate exists to satisfy them.",
+    "docs": "A reviewer opens the README cold from the portfolio and must understand and try the gate in two minutes.",
+    "page": "The write-up is what most readers see; it must be clear and agree with the code.",
+    "ops": "The small things a reviewer checks to judge care: can I install it, does it lint, is the tree clean."
+   }
+  },
+  "pillars": [
+   {
+    "id": "gate",
+    "name": "Gate correctness and safety",
+    "summary": "",
+    "gaps": [],
+    "categories": [
+     {
+      "id": "gate.purity",
+      "name": "Purity: no I/O",
+      "planned": "The gate does no I/O and a test fails if it ever imports something that can.",
+      "events": [
+       {
+        "id": "r0005",
+        "type": "review",
+        "t": "2026-12-12T05:29Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 93,
+        "vision": 50,
+        "why": "Polish craft 9.0, fit 9.5, weight 5. Imports are standard library only (protocol_gate.py:15-23). No open, write, subprocess or environment read anywhere in the 257 lines. mypy --strict passes on both modules. Nothing pins this in a test. Serves the stated objective directly (README.md:8-10, CLAUDE.md:32).",
+        "next": "Add a test that bans I/O imports in the gate (purity-test). It changes the published test count, so it waits for the owner.",
+        "confidence": "high",
+        "evidence": [
+         "protocol_gate.py:15",
+         "CLAUDE.md:32",
+         "README.md:8"
+        ],
+        "v1": {
+         "no-io": true,
+         "purity-test": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate.md"
+       },
+       {
+        "id": "r0024",
+        "type": "review",
+        "t": "2026-12-12T05:31Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 93,
+        "vision": 50,
+        "why": "Polish craft 9.0, fit 9.5, weight 5. Unchanged at this head: imports are standard library only (protocol_gate.py:15-23), no open, write, subprocess or environment read in 257 lines, mypy --strict clean. The README now says so (README.md:44). Nothing pins this in a test. Serves the stated objective directly (README.md:8-10, CLAUDE.md:32).",
+        "next": "Add a test that bans I/O imports in the gate (purity-test). It changes the published test count, so it waits for the owner.",
+        "confidence": "high",
+        "evidence": [
+         "protocol_gate.py:15",
+         "CLAUDE.md:33",
+         "README.md:44"
+        ],
+        "v1": {
+         "no-io": true,
+         "purity-test": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "no-io",
+         "text": "The gate module does no I/O"
+        },
+        {
+         "id": "purity-test",
+         "text": "A test pins the no-I/O rule"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "gate.stage-order",
+      "name": "Stage order and verdicts",
+      "planned": "Every verdict and reason pair is pinned by a test.",
+      "events": [
+       {
+        "id": "r0006",
+        "type": "review",
+        "t": "2026-12-12T05:29Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 88,
+        "vision": 50,
+        "why": "Polish craft 8.5, fit 9.0, weight 5. evaluate() runs measure, prove, hold, gate-edit, cross-model and bar checks in that order, each with its own verdict, reason and stage (protocol_gate.py:225-257). The best verdict is promote_eligible (line 256). The human_required branch (lines 254-255) and the loop verdict (line 257) never run in the suite. Matches invariants 1, 2 and 5 as written in README.md:20-35.",
+        "next": "Pin the human_required and loop verdicts with tests (all-verdicts-tested), with the owner's consent.",
+        "confidence": "high",
+        "evidence": [
+         "protocol_gate.py:225",
+         "README.md:20"
+        ],
+        "v1": {
+         "ordered": true,
+         "all-verdicts-tested": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate.md"
+       },
+       {
+        "id": "r0025",
+        "type": "review",
+        "t": "2026-12-12T05:31Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 88,
+        "vision": 50,
+        "why": "Polish craft 8.5, fit 9.0, weight 5. Code unchanged: evaluate() runs the six checks in order with distinct verdicts (protocol_gate.py:225-257). The README now lists every verdict in run order (README.md:115-124). Lines 254-255 and 257 still never run in the suite. Matches invariants 1, 2 and 5 as written in README.md:20-35.",
+        "next": "Pin the human_required and loop verdicts with tests (all-verdicts-tested), with the owner's consent.",
+        "confidence": "high",
+        "evidence": [
+         "protocol_gate.py:225",
+         "README.md:115"
+        ],
+        "v1": {
+         "ordered": true,
+         "all-verdicts-tested": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "ordered",
+         "text": "Stages run in the documented order"
+        },
+        {
+         "id": "all-verdicts-tested",
+         "text": "Every verdict and reason pair has a test"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "gate.fail-closed",
+      "name": "Fail-closed input handling",
+      "planned": "Every input is read once, validated, and junk always lands on reject or hold.",
+      "events": [
+       {
+        "id": "r0007",
+        "type": "review",
+        "t": "2026-12-12T05:29Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 78,
+        "vision": 50,
+        "why": "Polish craft 7.5, fit 8.0, weight 4. Junk input returns False or None at every entry point (protocol_gate.py:76-130, 133-209). The ledger is read twice (lines 232 and 235), so a one-shot iterator gives an order-dependent result; it still fails closed. min_weeks=0 and min_n=0 are accepted (line 188). Fail-closed behavior is invariant 3 (README.md:27-29) and is mostly delivered.",
+        "next": "Owner decision: read the ledger into a list once in evaluate (ledger-once). The gate file is itself gate-listed, so this is not a cleanup change.",
+        "confidence": "high",
+        "evidence": [
+         "protocol_gate.py:101",
+         "protocol_gate.py:232",
+         "protocol_gate.py:188"
+        ],
+        "v1": {
+         "junk-closed": true,
+         "ledger-once": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate.md"
+       },
+       {
+        "id": "r0026",
+        "type": "review",
+        "t": "2026-12-12T05:31Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 78,
+        "vision": 50,
+        "why": "Polish craft 7.5, fit 8.0, weight 4. Code unchanged: junk input fails closed (protocol_gate.py:76-209); the ledger is still read twice (lines 232 and 235) and min_weeks=0, min_n=0 are accepted (line 188). The README now tells callers to pass a list (README.md:103), which documents the limit but does not remove it. Fail-closed behavior is invariant 3 (README.md:27-29) and is mostly delivered.",
+        "next": "Owner decision: read the ledger into a list once in evaluate (ledger-once). The gate file is itself gate-listed, so this is not a cleanup change.",
+        "confidence": "high",
+        "evidence": [
+         "protocol_gate.py:232",
+         "README.md:103"
+        ],
+        "v1": {
+         "junk-closed": true,
+         "ledger-once": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "junk-closed",
+         "text": "Malformed input never yields promote_eligible"
+        },
+        {
+         "id": "ledger-once",
+         "text": "The ledger is read once, so entry order cannot change the result"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "gate.path-match",
+      "name": "Gate-file path matching",
+      "planned": "Matching is total: no spelling of a gate path or glob slips past.",
+      "events": [
+       {
+        "id": "r0008",
+        "type": "review",
+        "t": "2026-12-12T05:29Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 70,
+        "vision": 50,
+        "why": "Polish craft 7.0, fit 7.0, weight 5. Paths are normalized and traversal is refused (protocol_gate.py:87-98). Changed paths are matched against the globs at line 128. A security item in this area is held for the owner. The self-protecting claim (README.md:22-26) holds for clean input; the held item limits how far it holds.",
+        "next": "Owner decision on the held security item (held-item).",
+        "confidence": "medium",
+        "evidence": [
+         "protocol_gate.py:87",
+         "protocol_gate.py:128",
+         "README.md:22"
+        ],
+        "v1": {
+         "traversal": true,
+         "held-item": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate.md"
+       },
+       {
+        "id": "r0027",
+        "type": "review",
+        "t": "2026-12-12T05:31Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 70,
+        "vision": 50,
+        "why": "Polish craft 7.0, fit 7.0, weight 5. Code unchanged: normalization and traversal refusal (protocol_gate.py:87-98), matching at line 128. The security item held for the owner is still open. The self-protecting claim (README.md:22-26) holds for clean input; the held item limits how far it holds.",
+        "next": "Owner decision on the held security item (held-item).",
+        "confidence": "medium",
+        "evidence": [
+         "protocol_gate.py:87",
+         "protocol_gate.py:128",
+         "README.md:22"
+        ],
+        "v1": {
+         "traversal": true,
+         "held-item": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "traversal",
+         "text": "Traversal and junk paths fail closed"
+        },
+        {
+         "id": "held-item",
+         "text": "The held security item is fixed or stated as the caller's job"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "gate.limits",
+      "name": "Limits module",
+      "planned": "Every constant is read by the gate or documented as the caller's.",
+      "events": [
+       {
+        "id": "r0009",
+        "type": "review",
+        "t": "2026-12-12T05:29Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 60,
+        "vision": 0,
+        "why": "Polish craft 6.0, fit 6.0, weight 2. protocol_limits.py:10-19 defines eight constants and the gate reads two (protocol_gate.py:23). TIER3_HUMAN_SCORE_MIN (line 12) is named in the oracle docstring (tests/test_protocol_gate.py:16) but no code checks it. Unused constants make a reader guess what is enforced, and the README does not say.",
+        "next": "Document which constants the gate reads (documented). Owner decides on tier3-floor.",
+        "confidence": "high",
+        "evidence": [
+         "protocol_limits.py:10",
+         "protocol_gate.py:23",
+         "tests/test_protocol_gate.py:16"
+        ],
+        "v1": {
+         "documented": false,
+         "tier3-floor": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate.md"
+       },
+       {
+        "id": "r0028",
+        "type": "review",
+        "t": "2026-12-12T05:31Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 65,
+        "vision": 50,
+        "why": "Polish craft 6.0, fit 7.0, weight 2. Module unchanged: eight constants, two read by the gate (protocol_limits.py:10-19, protocol_gate.py:23); the 9.5 Tier-3 floor is still unenforced. The README now says which constants the gate reads (README.md:129-131). A reader no longer has to guess what is enforced; the unused constants remain.",
+        "next": "Owner decides whether the 9.5 floor is the gate's job (tier3-floor); then enforce it or remove it from the limits.",
+        "confidence": "high",
+        "evidence": [
+         "protocol_limits.py:10",
+         "protocol_gate.py:23",
+         "README.md:129"
+        ],
+        "v1": {
+         "documented": true,
+         "tier3-floor": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "documented",
+         "text": "The README says which constants the gate reads"
+        },
+        {
+         "id": "tier3-floor",
+         "text": "The 9.5 Tier-3 floor is enforced or stated as the human's job"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     }
+    ]
+   },
+   {
+    "id": "tests",
+    "name": "Test oracle",
+    "summary": "",
+    "gaps": [],
+    "categories": [
+     {
+      "id": "tests.invariant-map",
+      "name": "Oracle covers the five invariants",
+      "planned": "Every sentence of the oracle docstring has a test, and every comment is true.",
+      "events": [
+       {
+        "id": "r0017",
+        "type": "review",
+        "t": "2026-12-12T05:29Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 9.0, weight 5. 8 tests, each tied to a named invariant (tests/test_protocol_gate.py:44-162). Self-protection has its own ordering test (line 159). The docstring's 9.5 Tier-3 floor (line 16) has no test. The comment at line 67 calls a well-formed list malformed. Each of the five invariants in README.md:17-35 has at least one test.",
+        "next": "Owner decides whether the 9.5 floor is the gate's or the human's, then align the docstring (docstring-true).",
+        "confidence": "high",
+        "evidence": [
+         "tests/test_protocol_gate.py:44",
+         "tests/test_protocol_gate.py:159",
+         "tests/test_protocol_gate.py:16"
+        ],
+        "v1": {
+         "each-invariant": true,
+         "docstring-true": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate.md"
+       },
+       {
+        "id": "r0036",
+        "type": "review",
+        "t": "2026-12-12T05:31Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 9.0, weight 5. Unchanged: 8 tests tied to named invariants (tests/test_protocol_gate.py:44-162); the 9.5 floor in the docstring (line 16) is untested and the comment at line 67 still calls a well-formed list malformed. Each of the five invariants in README.md:17-35 has at least one test.",
+        "next": "Owner decides whether the 9.5 floor is the gate's or the human's, then align the docstring (docstring-true).",
+        "confidence": "high",
+        "evidence": [
+         "tests/test_protocol_gate.py:44",
+         "tests/test_protocol_gate.py:159",
+         "tests/test_protocol_gate.py:16"
+        ],
+        "v1": {
+         "each-invariant": true,
+         "docstring-true": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "each-invariant",
+         "text": "Each invariant has at least one test"
+        },
+        {
+         "id": "docstring-true",
+         "text": "The oracle docstring matches what the tests check"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "tests.branch-coverage",
+      "name": "Fail-closed branch coverage",
+      "planned": "Every guard branch runs in at least one test.",
+      "events": [
+       {
+        "id": "r0018",
+        "type": "review",
+        "t": "2026-12-12T05:29Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 58,
+        "vision": 0,
+        "why": "Polish craft 5.5, fit 6.0, weight 4. Under the standard-library trace module, 32 executable lines of protocol_gate.py never run in the suite, nearly all early-return guards (lines 78-219), plus lines 255 and 257. No coverage tool is configured. README.md:4 says fully-tested; the least tested part is the fail-closed logic the README stresses.",
+        "next": "Reword the README claim (claim-honest) now; add guard tests (guards-tested) once the owner agrees to change the published test count.",
+        "confidence": "high",
+        "evidence": [
+         "protocol_gate.py:78",
+         "protocol_gate.py:255",
+         "README.md:4"
+        ],
+        "v1": {
+         "guards-tested": false,
+         "claim-honest": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate.md"
+       },
+       {
+        "id": "r0037",
+        "type": "review",
+        "t": "2026-12-12T05:31Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 60,
+        "vision": 50,
+        "why": "Polish craft 5.5, fit 6.5, weight 4. Tests unchanged: under the trace module 32 lines of protocol_gate.py still never run (guards at lines 78-219, plus 255 and 257). The README now states this with its method and date (README.md:56-59) instead of fully-tested. The claim is now honest; the fail-closed guards are still the least tested part.",
+        "next": "Add tests for every guard branch (guards-tested) once the owner agrees to change the published test count.",
+        "confidence": "high",
+        "evidence": [
+         "protocol_gate.py:78",
+         "protocol_gate.py:255",
+         "README.md:56"
+        ],
+        "v1": {
+         "guards-tested": false,
+         "claim-honest": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "guards-tested",
+         "text": "Every early-return guard runs in a test"
+        },
+        {
+         "id": "claim-honest",
+         "text": "The README test claim matches measured coverage"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "tests.runner",
+      "name": "Local check script",
+      "planned": "One local command runs tests, lint and types.",
+      "events": [
+       {
+        "id": "r0019",
+        "type": "review",
+        "t": "2026-12-12T05:29Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 83,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 8.5, weight 3. bin/check.sh:3-6 uses set -euo pipefail, runs from the repo root and honors PYTHON. 8 passed in 0.03s on BASE. No lint or type step. No CI, by house rule (CLAUDE.md:25). Fits the no-CI rule; a cold reviewer sees no CI signal on the repo page.",
+        "next": "Add optional ruff and mypy steps to bin/check.sh (lint-step) after the lint findings are settled.",
+        "confidence": "high",
+        "evidence": [
+         "bin/check.sh:3",
+         "CLAUDE.md:25"
+        ],
+        "v1": {
+         "runs": true,
+         "lint-step": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate.md"
+       },
+       {
+        "id": "r0038",
+        "type": "review",
+        "t": "2026-12-12T05:31Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 83,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 8.5, weight 3. Script unchanged (bin/check.sh:3-6); 8 passed in 0.01s at this head. The README now names it as the check and says there is no CI by design (README.md:51-54). No lint or type step. Fits the no-CI rule; a cold reviewer sees no CI signal on the repo page.",
+        "next": "Add optional ruff and mypy steps to bin/check.sh (lint-step) after the lint findings are settled.",
+        "confidence": "high",
+        "evidence": [
+         "bin/check.sh:3",
+         "README.md:54",
+         "CLAUDE.md:26"
+        ],
+        "v1": {
+         "runs": true,
+         "lint-step": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "runs",
+         "text": "The script runs the suite from any directory"
+        },
+        {
+         "id": "lint-step",
+         "text": "The script also runs lint and type checks when the tools are present"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     }
+    ]
+   },
+   {
+    "id": "docs",
+    "name": "Repo documentation",
+    "summary": "",
+    "gaps": [],
+    "categories": [
+     {
+      "id": "docs.readme",
+      "name": "README first screen",
+      "planned": "What, why, a runnable example with its output, requirements, files, status.",
+      "events": [
+       {
+        "id": "r0001",
+        "type": "review",
+        "t": "2026-12-12T05:29Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 73,
+        "vision": 25,
+        "why": "Polish craft 7.0, fit 7.5, weight 5. What and why in README.md:3-10, the five invariants at 15-35, a run line at 40. No example call of evaluate(), no list of verdicts, no Python version or pytest requirement. 'The note explains' (line 52) does not say which note. A reviewer gets the idea but cannot try the API from the README alone.",
+        "next": "Add usage, requirements and status sections (usage, requirements, status).",
+        "confidence": "high",
+        "evidence": [
+         "README.md:3",
+         "README.md:40",
+         "README.md:52"
+        ],
+        "v1": {
+         "what-why": true,
+         "usage": false,
+         "requirements": false,
+         "status": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate.md"
+       },
+       {
+        "id": "r0020",
+        "type": "review",
+        "t": "2026-12-12T05:31Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 80,
+        "why": "Polish craft 8.5, fit 8.5, weight 5. What and why (README.md:3-10), a status line (15-17), requirements (41-45), a runnable example whose printed output was checked at this head (61-96), fact keys (99-111), verdicts (115-124) and a files list (126-135). The example sits below the five invariants, so the first screen still has no code. A reviewer can now understand and try the gate from the README alone.",
+        "next": "Move a two-line call example near the top (example-early).",
+        "confidence": "high",
+        "evidence": [
+         "README.md:15",
+         "README.md:61",
+         "README.md:126"
+        ],
+        "v1": {
+         "what-why": true,
+         "usage": true,
+         "requirements": true,
+         "status": true,
+         "example-early": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "what-why",
+         "text": "First paragraph says what it is and why"
+        },
+        {
+         "id": "usage",
+         "text": "A runnable evaluate() example with its real output"
+        },
+        {
+         "id": "requirements",
+         "text": "Python version and test dependency are stated"
+        },
+        {
+         "id": "status",
+         "text": "A plain status line says what is done and what is off"
+        },
+        {
+         "id": "example-early",
+         "text": "A short call example appears in the first screen"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "docs.claims",
+      "name": "Claims match the code",
+      "planned": "Every number and adjective in the README and oracle is checkable and true.",
+      "events": [
+       {
+        "id": "r0002",
+        "type": "review",
+        "t": "2026-12-12T05:29Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 70,
+        "vision": 50,
+        "why": "Polish craft 7.0, fit 7.0, weight 4. README.md:4 says fully-tested while 32 gate lines never run. The oracle docstring (tests/test_protocol_gate.py:16) says Tier-3 needs 9.5 and a human, but protocol_gate.py:214-215 escalates any tier3 change whatever its score. The line count (257, README.md:8) and test time (0.03s, README.md:40) hold. Honest limits are the repo's stated stance (README.md:43-53); two claims run ahead of the code.",
+        "next": "Reword fully-tested (fully-tested) now; the Tier-3 docstring waits for the owner.",
+        "confidence": "high",
+        "evidence": [
+         "README.md:4",
+         "tests/test_protocol_gate.py:16",
+         "protocol_gate.py:214"
+        ],
+        "v1": {
+         "fully-tested": false,
+         "numbers-hold": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate.md"
+       },
+       {
+        "id": "r0021",
+        "type": "review",
+        "t": "2026-12-12T05:31Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 67,
+        "why": "Polish craft 8.0, fit 8.0, weight 4. README.md:4 now says tested, and the coverage gap is stated with its number (README.md:56-59). The oracle docstring (tests/test_protocol_gate.py:16) still says Tier-3 needs 9.5 while protocol_gate.py:214-215 escalates any tier3 change. Line count (257) and run time (0.01s) hold. Honest limits are the repo's stated stance (README.md:43-53); two claims run ahead of the code.",
+        "next": "Align the Tier-3 sentence after the owner's call (tier3-docstring).",
+        "confidence": "high",
+        "evidence": [
+         "README.md:4",
+         "README.md:56",
+         "tests/test_protocol_gate.py:16"
+        ],
+        "v1": {
+         "fully-tested": true,
+         "numbers-hold": true,
+         "tier3-docstring": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "fully-tested",
+         "text": "No overclaim of test coverage"
+        },
+        {
+         "id": "numbers-hold",
+         "text": "Line count and run time claims hold"
+        },
+        {
+         "id": "tier3-docstring",
+         "text": "The oracle's Tier-3 sentence matches the code"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "docs.api-docs",
+      "name": "Docstrings and fact keys",
+      "planned": "Every fact key is listed with its type and meaning.",
+      "events": [
+       {
+        "id": "r0003",
+        "type": "review",
+        "t": "2026-12-12T05:29Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 73,
+        "vision": 0,
+        "why": "Polish craft 7.0, fit 7.5, weight 3. Module docstring (protocol_gate.py:1-11) and a docstring on each helper. evaluate() takes **facts and reads 14 keys (lines 227-254) that no docstring or doc lists. The repo is meant to be read as a contract; the input side of the contract is implicit.",
+        "next": "List the fact keys in the README (facts-listed), leaving the gate file untouched.",
+        "confidence": "high",
+        "evidence": [
+         "protocol_gate.py:1",
+         "protocol_gate.py:225"
+        ],
+        "v1": {
+         "facts-listed": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate.md"
+       },
+       {
+        "id": "r0022",
+        "type": "review",
+        "t": "2026-12-12T05:31Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 83,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 8.5, weight 3. All 14 fact keys evaluate() reads are listed with their meaning in README.md:99-111, checked against protocol_gate.py:227-254. The evaluate() docstring itself still lists none. The input side of the contract is now written down.",
+        "next": "Owner decides whether to touch the gate file for a docstring (docstring-keys).",
+        "confidence": "high",
+        "evidence": [
+         "README.md:99",
+         "protocol_gate.py:225"
+        ],
+        "v1": {
+         "facts-listed": true,
+         "docstring-keys": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "facts-listed",
+         "text": "Every fact key evaluate() reads is listed with its meaning"
+        },
+        {
+         "id": "docstring-keys",
+         "text": "The evaluate() docstring lists its keys"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "docs.agent-guide",
+      "name": "Agent guidance (CLAUDE.md)",
+      "planned": "Layout names every folder, including review docs.",
+      "events": [
+       {
+        "id": "r0004",
+        "type": "review",
+        "t": "2026-12-12T05:29Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 0,
+        "why": "Polish craft 8.5, fit 8.5, weight 1. CLAUDE.md:9-37 gives the test command, layout, house rules and invariants. It does not say where review docs go. Keeps agent work inside the house rules.",
+        "next": "Add the .github/polish/ folder to the layout list (polish-path).",
+        "confidence": "high",
+        "evidence": [
+         "CLAUDE.md:9",
+         "CLAUDE.md:19"
+        ],
+        "v1": {
+         "polish-path": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate.md"
+       },
+       {
+        "id": "r0023",
+        "type": "review",
+        "t": "2026-12-12T05:31Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 90,
+        "vision": 100,
+        "why": "Polish craft 9.0, fit 9.0, weight 1. CLAUDE.md:9-38 gives test command, layout, house rules and invariants, and now names .github/polish/ as the review folder (line 21). The '8 passed' line (13) will need an update when tests are added. Keeps agent work inside the house rules.",
+        "next": "Hold the row where it is.",
+        "confidence": "high",
+        "evidence": [
+         "CLAUDE.md:21",
+         "CLAUDE.md:13"
+        ],
+        "v1": {
+         "polish-path": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "polish-path",
+         "text": "Layout names the review docs folder"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     }
+    ]
+   },
+   {
+    "id": "page",
+    "name": "Published write-up",
+    "summary": "",
+    "gaps": [],
+    "categories": [
+     {
+      "id": "page.writing",
+      "name": "Write-up clarity",
+      "planned": "A stranger gets the idea from the first screen and every section earns its place.",
+      "events": [
+       {
+        "id": "r0013",
+        "type": "review",
+        "t": "2026-12-12T05:29Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 88,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 9.0, weight 4. A box for forwarded readers (docs/index.md:12-16), one idea per section (lines 25-81), plain words, about 1250 words for a stated 5 min read. Some paragraphs run long (line 27). Explains both the gate and why the acting half is off, which is the repo's point.",
+        "next": "Hold the row where it is.",
+        "confidence": "medium",
+        "evidence": [
+         "docs/index.md:12",
+         "docs/index.md:65"
+        ],
+        "v1": {
+         "plain": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate.md"
+       },
+       {
+        "id": "r0032",
+        "type": "review",
+        "t": "2026-12-12T05:31Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 88,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 9.0, weight 4. A box for forwarded readers (docs/index.md:12-16), one idea per section (lines 25-81), plain words, about 1250 words for a stated 5 min read. Some paragraphs run long (line 27). Explains both the gate and why the acting half is off, which is the repo's point.",
+        "next": "Hold the row where it is.",
+        "confidence": "medium",
+        "evidence": [
+         "docs/index.md:12",
+         "docs/index.md:65"
+        ],
+        "v1": {
+         "plain": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "plain",
+         "text": "Plain words with a summary for a non-technical reader"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "page.consistency",
+      "name": "Page matches the code",
+      "planned": "Every claim on the page can be checked against the repo.",
+      "events": [
+       {
+        "id": "r0014",
+        "type": "review",
+        "t": "2026-12-12T05:29Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 83,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 8.5, weight 4. The pseudo code order (docs/index.md:49-55) matches protocol_gate.py:227-245. 'eight tests' (line 75) matches the suite. 'zero outside dependencies' (line 75) is true of the gate, but the tests need pytest. The page is accurate except for one loose phrase.",
+        "next": "Make the dependency phrase exact with one minimal wording change (deps-wording).",
+        "confidence": "high",
+        "evidence": [
+         "docs/index.md:49",
+         "docs/index.md:75",
+         "protocol_gate.py:227"
+        ],
+        "v1": {
+         "order": true,
+         "deps-wording": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate.md"
+       },
+       {
+        "id": "r0033",
+        "type": "review",
+        "t": "2026-12-12T05:31Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 88,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 9.0, weight 4. Stage order on the page (docs/index.md:49-55) matches protocol_gate.py:227-245; 'eight tests' matches; the dependency sentence now says the gate has no dependencies beyond the standard library (line 75). The live page was not rebuilt or viewed here. Every checked claim on the page now matches the repo.",
+        "next": "Hold the row where it is.",
+        "confidence": "high",
+        "evidence": [
+         "docs/index.md:49",
+         "docs/index.md:75",
+         "protocol_gate.py:227"
+        ],
+        "v1": {
+         "order": true,
+         "deps-wording": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "order",
+         "text": "Described stage order matches the code"
+        },
+        {
+         "id": "deps-wording",
+         "text": "The dependency sentence is exact"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "page.layout",
+      "name": "Page layout and metadata",
+      "planned": "The page renders and passes an accessibility check in a real browser.",
+      "events": [
+       {
+        "id": "r0015",
+        "type": "review",
+        "t": "2026-12-12T05:29Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 8.0, weight 2. docs/_layouts/default.html has lang, a skip link (line 50), Open Graph and JSON-LD data (lines 12-47) and a no-flash theme script (line 38). Styles and fonts load from the hub site (line 40), which this environment could not reach, so the live render is unverified. Matches the other research notes, so the page reads as part of a series.",
+        "next": "Check the live page in a real browser (render-checked).",
+        "confidence": "medium",
+        "evidence": [
+         "docs/_layouts/default.html:50",
+         "docs/_layouts/default.html:40"
+        ],
+        "v1": {
+         "meta": true,
+         "render-checked": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate.md"
+       },
+       {
+        "id": "r0034",
+        "type": "review",
+        "t": "2026-12-12T05:31Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 8.0, weight 2. docs/_layouts/default.html has lang, a skip link (line 50), Open Graph and JSON-LD data (lines 12-47) and a no-flash theme script (line 38). Styles and fonts load from the hub site (line 40), which this environment could not reach, so the live render is unverified. Matches the other research notes, so the page reads as part of a series.",
+        "next": "Check the live page in a real browser (render-checked).",
+        "confidence": "medium",
+        "evidence": [
+         "docs/_layouts/default.html:50",
+         "docs/_layouts/default.html:40"
+        ],
+        "v1": {
+         "meta": true,
+         "render-checked": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "meta",
+         "text": "Title, description, social and structured data are set"
+        },
+        {
+         "id": "render-checked",
+         "text": "The live page was rendered and checked in a real browser"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "page.privacy",
+      "name": "Privacy and scope",
+      "planned": "Nothing private is published beyond what the owner chose.",
+      "events": [
+       {
+        "id": "r0016",
+        "type": "review",
+        "t": "2026-12-12T05:29Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 50,
+        "why": "Polish craft 8.5, fit 8.5, weight 3. No employer or client names in the tree (grep). The private half is described only in general terms (README.md:45-53). The page carries a contact card the owner chose to publish (docs/index.md:18-21). The public/private split is stated plainly and kept.",
+        "next": "Owner confirms the contact card is intended (contact-reviewed).",
+        "confidence": "high",
+        "evidence": [
+         "README.md:45",
+         "docs/index.md:18"
+        ],
+        "v1": {
+         "no-employer": true,
+         "contact-reviewed": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate.md"
+       },
+       {
+        "id": "r0035",
+        "type": "review",
+        "t": "2026-12-12T05:31Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 50,
+        "why": "Polish craft 8.5, fit 8.5, weight 3. No employer or client names in the tree (grep). The private half is described only in general terms (README.md:45-53). The page carries a contact card the owner chose to publish (docs/index.md:18-21). The public/private split is stated plainly and kept.",
+        "next": "Owner confirms the contact card is intended (contact-reviewed).",
+        "confidence": "high",
+        "evidence": [
+         "README.md:45",
+         "docs/index.md:18"
+        ],
+        "v1": {
+         "no-employer": true,
+         "contact-reviewed": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "no-employer",
+         "text": "No employer, client or private-system detail in the tree"
+        },
+        {
+         "id": "contact-reviewed",
+         "text": "The owner has confirmed the published contact details"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     }
+    ]
+   },
+   {
+    "id": "ops",
+    "name": "Engineering basics",
+    "summary": "",
+    "gaps": [],
+    "categories": [
+     {
+      "id": "ops.packaging",
+      "name": "Dependencies and Python version",
+      "planned": "Requirements are stated and declared in a standard file.",
+      "events": [
+       {
+        "id": "r0010",
+        "type": "review",
+        "t": "2026-12-12T05:29Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 55,
+        "vision": 0,
+        "why": "Polish craft 5.0, fit 6.0, weight 3. No pyproject.toml or requirements file. The tests need pytest. protocol_gate.py:20 imports datetime.UTC, which needs Python 3.11 or newer; nothing says so. The run line (README.md:40) works only on a machine that already has pytest and a recent Python.",
+        "next": "State requirements in the README (stated); a pyproject.toml (declared) is the owner's call.",
+        "confidence": "high",
+        "evidence": [
+         "protocol_gate.py:20",
+         "README.md:40"
+        ],
+        "v1": {
+         "stated": false,
+         "declared": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate.md"
+       },
+       {
+        "id": "r0029",
+        "type": "review",
+        "t": "2026-12-12T05:31Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 70,
+        "vision": 50,
+        "why": "Polish craft 6.5, fit 7.5, weight 3. The README now states Python 3.11+ (because of datetime.UTC, protocol_gate.py:20) and pytest (README.md:41-45). Nothing machine-readable declares them: no pyproject.toml or requirements file. A reviewer knows what to install before the first run.",
+        "next": "Add a pyproject.toml if the owner wants one (declared).",
+        "confidence": "high",
+        "evidence": [
+         "README.md:43",
+         "protocol_gate.py:20"
+        ],
+        "v1": {
+         "stated": true,
+         "declared": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "stated",
+         "text": "The README states the Python version and test dependency"
+        },
+        {
+         "id": "declared",
+         "text": "A pyproject.toml declares them"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "ops.lint",
+      "name": "Lint and types",
+      "planned": "ruff check and ruff format --check pass under a committed config.",
+      "events": [
+       {
+        "id": "r0011",
+        "type": "review",
+        "t": "2026-12-12T05:29Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 70,
+        "vision": 50,
+        "why": "Polish craft 7.0, fit 7.0, weight 2. mypy --strict is clean on both modules. ruff 0.16.9 reports one finding (FURB188, protocol_gate.py:96) and would reformat 3 files. No lint config in the repo. Readable as is; a reviewer running ruff sees one finding.",
+        "next": "Fix FURB188 and pick a format config (lint-clean). The gate file is gate-listed, so this waits for the owner.",
+        "confidence": "high",
+        "evidence": [
+         "protocol_gate.py:96"
+        ],
+        "v1": {
+         "types": true,
+         "lint-clean": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate.md"
+       },
+       {
+        "id": "r0030",
+        "type": "review",
+        "t": "2026-12-12T05:31Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 70,
+        "vision": 50,
+        "why": "Polish craft 7.0, fit 7.0, weight 2. mypy --strict still clean. ruff check still reports FURB188 at protocol_gate.py:96; ruff format would change 3 files, the same 3 as at BASE (the README example was formatted). No lint config. Readable as is; a reviewer running ruff sees one finding.",
+        "next": "Fix FURB188 and pick a format config (lint-clean). The gate file is gate-listed, so this waits for the owner.",
+        "confidence": "high",
+        "evidence": [
+         "protocol_gate.py:96"
+        ],
+        "v1": {
+         "types": true,
+         "lint-clean": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "types",
+         "text": "mypy --strict is clean"
+        },
+        {
+         "id": "lint-clean",
+         "text": "ruff check passes"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "ops.hygiene",
+      "name": "Repo hygiene and metadata",
+      "planned": "Clean tree, and the README names every file.",
+      "events": [
+       {
+        "id": "r0012",
+        "type": "review",
+        "t": "2026-12-12T05:29Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 50,
+        "why": "Polish craft 8.5, fit 8.5, weight 2. .gitignore covers caches (lines 1-4). 11 tracked files, none stray or generated. GitHub description, homepage and four topics are set. The README does not say what each file is. A tidy tree matches the small-and-finished framing.",
+        "next": "Add a short files list to the README (files-listed).",
+        "confidence": "high",
+        "evidence": [
+         ".gitignore:1",
+         "README.md:43"
+        ],
+        "v1": {
+         "no-stray": true,
+         "files-listed": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate.md"
+       },
+       {
+        "id": "r0031",
+        "type": "review",
+        "t": "2026-12-12T05:31Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 90,
+        "vision": 100,
+        "why": "Polish craft 9.0, fit 9.0, weight 2. .gitignore covers caches (lines 1-4); 11 tracked files outside the review folder, none stray; the README now lists every file and folder (README.md:126-135). Repo metadata unchanged. A tidy tree matches the small-and-finished framing.",
+        "next": "Hold the row where it is.",
+        "confidence": "high",
+        "evidence": [
+         ".gitignore:1",
+         "README.md:126"
+        ],
+        "v1": {
+         "no-stray": true,
+         "files-listed": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate_postround.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "no-stray",
+         "text": "No stray or generated files tracked"
+        },
+        {
+         "id": "files-listed",
+         "text": "The README lists what each file is"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     }
+    ]
+   }
+  ],
+  "rubric": {
+   "version": 2,
+   "t": "2026-12-12T05:31Z",
+   "src": ".github/polish/dossier/rubric.json"
+  }
+ }
+}

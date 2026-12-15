@@ -1,0 +1,161 @@
+{
+  "game": "self-improvement-gate",
+  "title": "self-improvement-gate",
+  "eyebrow": "Polish dossier",
+  "areas": [
+    {
+      "id": "gate",
+      "name": "Gate correctness and safety",
+      "weight": 21,
+      "why": "The gate is the product. If it can be talked into a wrong verdict, nothing else matters.",
+      "rows": [
+        {
+          "id": "purity",
+          "name": "Purity: no I/O",
+          "weight": 5,
+          "planned": "The gate does no I/O and a test fails if it ever imports something that can."
+        },
+        {
+          "id": "stage-order",
+          "name": "Stage order and verdicts",
+          "weight": 5,
+          "planned": "Every verdict and reason pair is pinned by a test."
+        },
+        {
+          "id": "fail-closed",
+          "name": "Fail-closed input handling",
+          "weight": 4,
+          "planned": "Every input is read once, validated, and junk always lands on reject or hold."
+        },
+        {
+          "id": "path-match",
+          "name": "Gate-file path matching",
+          "weight": 5,
+          "planned": "Matching is total: no spelling of a gate path or glob slips past."
+        },
+        {
+          "id": "limits",
+          "name": "Limits module",
+          "weight": 2,
+          "planned": "Every constant is read by the gate or documented as the caller's."
+        }
+      ]
+    },
+    {
+      "id": "tests",
+      "name": "Test oracle",
+      "weight": 12,
+      "why": "The tests are the specification; the gate exists to satisfy them.",
+      "rows": [
+        {
+          "id": "invariant-map",
+          "name": "Oracle covers the five invariants",
+          "weight": 5,
+          "planned": "Every sentence of the oracle docstring has a test, and every comment is true."
+        },
+        {
+          "id": "branch-coverage",
+          "name": "Fail-closed branch coverage",
+          "weight": 4,
+          "planned": "Every guard branch runs in at least one test."
+        },
+        {
+          "id": "runner",
+          "name": "Local check script",
+          "weight": 3,
+          "planned": "One local command runs tests, lint and types."
+        }
+      ]
+    },
+    {
+      "id": "docs",
+      "name": "Repo documentation",
+      "weight": 13,
+      "why": "A reviewer opens the README cold from the portfolio and must understand and try the gate in two minutes.",
+      "rows": [
+        {
+          "id": "readme",
+          "name": "README first screen",
+          "weight": 5,
+          "planned": "What, why, a runnable example with its output, requirements, files, status."
+        },
+        {
+          "id": "claims",
+          "name": "Claims match the code",
+          "weight": 4,
+          "planned": "Every number and adjective in the README and oracle is checkable and true."
+        },
+        {
+          "id": "api-docs",
+          "name": "Docstrings and fact keys",
+          "weight": 3,
+          "planned": "Every fact key is listed with its type and meaning."
+        },
+        {
+          "id": "agent-guide",
+          "name": "Agent guidance (CLAUDE.md)",
+          "weight": 1,
+          "planned": "Layout names every folder, including review docs."
+        }
+      ]
+    },
+    {
+      "id": "page",
+      "name": "Published write-up",
+      "weight": 13,
+      "why": "The write-up is what most readers see; it must be clear and agree with the code.",
+      "rows": [
+        {
+          "id": "writing",
+          "name": "Write-up clarity",
+          "weight": 4,
+          "planned": "A stranger gets the idea from the first screen and every section earns its place."
+        },
+        {
+          "id": "consistency",
+          "name": "Page matches the code",
+          "weight": 4,
+          "planned": "Every claim on the page can be checked against the repo."
+        },
+        {
+          "id": "layout",
+          "name": "Page layout and metadata",
+          "weight": 2,
+          "planned": "The page renders and passes an accessibility check in a real browser."
+        },
+        {
+          "id": "privacy",
+          "name": "Privacy and scope",
+          "weight": 3,
+          "planned": "Nothing private is published beyond what the owner chose."
+        }
+      ]
+    },
+    {
+      "id": "ops",
+      "name": "Engineering basics",
+      "weight": 7,
+      "why": "The small things a reviewer checks to judge care: can I install it, does it lint, is the tree clean.",
+      "rows": [
+        {
+          "id": "packaging",
+          "name": "Dependencies and Python version",
+          "weight": 3,
+          "planned": "Requirements are stated and declared in a standard file."
+        },
+        {
+          "id": "lint",
+          "name": "Lint and types",
+          "weight": 2,
+          "planned": "ruff check and ruff format --check pass under a committed config."
+        },
+        {
+          "id": "hygiene",
+          "name": "Repo hygiene and metadata",
+          "weight": 2,
+          "planned": "Clean tree, and the README names every file."
+        }
+      ]
+    }
+  ]
+}

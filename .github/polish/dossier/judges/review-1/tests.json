@@ -1,0 +1,59 @@
+{
+  "snap": "review-1",
+  "area": "tests",
+  "judge": "Polish rater, round 0",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_self-improvement-gate.md",
+  "rows": [
+    {
+      "id": "tests.invariant-map",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 9.0, weight 5. 8 tests, each tied to a named invariant (tests/test_protocol_gate.py:44-162). Self-protection has its own ordering test (line 159). The docstring's 9.5 Tier-3 floor (line 16) has no test. The comment at line 67 calls a well-formed list malformed. Each of the five invariants in README.md:17-35 has at least one test.",
+      "next": "Owner decides whether the 9.5 floor is the gate's or the human's, then align the docstring (docstring-true).",
+      "confidence": "high",
+      "evidence": [
+        "tests/test_protocol_gate.py:44",
+        "tests/test_protocol_gate.py:159",
+        "tests/test_protocol_gate.py:16"
+      ],
+      "v1": {
+        "each-invariant": true,
+        "docstring-true": false
+      }
+    },
+    {
+      "id": "tests.branch-coverage",
+      "quality": 58,
+      "vision": 0,
+      "why": "Polish craft 5.5, fit 6.0, weight 4. Under the standard-library trace module, 32 executable lines of protocol_gate.py never run in the suite, nearly all early-return guards (lines 78-219), plus lines 255 and 257. No coverage tool is configured. README.md:4 says fully-tested; the least tested part is the fail-closed logic the README stresses.",
+      "next": "Reword the README claim (claim-honest) now; add guard tests (guards-tested) once the owner agrees to change the published test count.",
+      "confidence": "high",
+      "evidence": [
+        "protocol_gate.py:78",
+        "protocol_gate.py:255",
+        "README.md:4"
+      ],
+      "v1": {
+        "guards-tested": false,
+        "claim-honest": false
+      }
+    },
+    {
+      "id": "tests.runner",
+      "quality": 83,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.5, weight 3. bin/check.sh:3-6 uses set -euo pipefail, runs from the repo root and honors PYTHON. 8 passed in 0.03s on BASE. No lint or type step. No CI, by house rule (CLAUDE.md:25). Fits the no-CI rule; a cold reviewer sees no CI signal on the repo page.",
+      "next": "Add optional ruff and mypy steps to bin/check.sh (lint-step) after the lint findings are settled.",
+      "confidence": "high",
+      "evidence": [
+        "bin/check.sh:3",
+        "CLAUDE.md:25"
+      ],
+      "v1": {
+        "runs": true,
+        "lint-step": false
+      }
+    }
+  ]
+}
